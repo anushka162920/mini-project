@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Alert System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .popup {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 360px;
+            padding: 15px;
+            border: 2px solid black;
+        }
+
+        .low { background: #e6ffe6; border-color: green; }
+        .medium { background: #fff0cc; border-color: orange; }
+        .high { background: #ffcccc; border-color: red; }
+
+        button { margin: 5px; padding: 6px; }
+
+        /* DASHBOARD CARDS */
+        .dashboard {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap; /* allows cards to move to next line if needed */
+            justify-content: flex-start;
+        }
+
+        .card {
+            flex: 0 0 180px; /* fixed width */
+            padding: 15px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Fatigue levels */
+        .low-level { color: green; }
+        .medium-level { color: orange; }
+        .high-level { color: red; }
+
+        /* Alert log */
+        .log-low { color: green; }
+        .log-medium { color: orange; }
+        .log-high { color: red; font-weight: bold; }
+
+        /* Fatigue warnings */
+        .warning-medium { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .warning-high { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        /* User Attention card forced visible */
+        #userAttentionCard { display: block !important; visibility: visible !important; }
+    </style>
+</head>
+
+<body>
+
+<h2>Real-Time Security Alerts</h2>
+<div id="fatigueWarning" style="display:none; padding:10px; margin:10px 0; border-radius:6px; font-weight:bold;"></div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+    <div class="card" id="userAttentionCard">
+        User Attention<br>
+        <span id="attentionCard" style="color:green;">GOOD</span>
+    </div>
+
+    <div class="card">
+        Total Alerts<br>
+        <span id="totalAlerts">0</span>
+    </div>
+
+    <div class="card">
+        Ignored %<br>
+        <span id="ignoredPercent">0%</span>
+    </div>
+
+    <div class="card">
+        Actions Taken<br>
+        <span id="actionCountCard">0</span>
+    </div>
+
+    <div class="card">
+        Fatigue Level<br>
+        <span id="fatigueCard" class="low-level">LOW</span>
+    </div>
+
+    <div class="card">
+        Anomaly Status<br>
+        <span id="anomalyStatus" style="color:green;">NORMAL</span>
+    </div>
+
+    <div class="card">
+        Alert Confidence<br>
+        <span id="confidenceScore" style="color:green;">100%</span>
+    </div>
+</div>
+
+<h3>
+    Ignored: <span id="ignored">0</span> |
+    Actions Taken: <span id="taken">0</span>
+</h3>
+
+<h3>
+    Fatigue Score: <span id="fatigue">0</span> |
+    Fatigue Level: <span id="fatigueLevel">LOW</span>
+</h3>
+
+<h3>Fatigue Over Time</h3>
+<canvas id="fatigueChart" width="600" height="200"></canvas>
+
+<div id="alertBox"></div>
+
+<h3>Alert Frequency Heatmap</h3>
+<canvas id="alertChart" width="600" height="250"></canvas>
+
+<h3>Alert Burst Analysis</h3>
+<div id="burstBox" style="border:2px dashed #999; padding:10px; width:600px; background:#fff;">
+    No abnormal alert burst detected.
+</div>
+
+<h3>
+    Alert History (Last 5)
+    <button onclick="exportCSV()" style="margin-left:15px;">⬇ Export CSV</button>
+</h3>
+<div id="alertLog" style="border:1px solid #ccc; padding:10px; width:600px; height:120px; overflow-y:auto;"></div>
+
+<h3>System Summary</h3>
+<div id="summaryBox" style="border:2px solid #333; padding:15px; width:600px; background:#f9f9f9;">
+    Loading summary...
+</div>
+<button onclick="downloadSummary()" style="margin-bottom:10px;">⬇ Download Summary Report</button>
+
+<script>
+    // --- JS VARIABLES ---
+    let confidenceScore = 100;
+    let previousTotalAlerts = 0;
+    let behaviorData = [];
+    let criticalActive = false;
+    let totalAlerts = 0;
+    let lowAlertCount = 0, mediumAlertCount = 0, highAlertCount = 0;
+    let ignoredCount = 0, actionCount = 0, fatigueScore = 0;
+    let index = 0, currentAlert = null, alertLogs = [], snoozedAlert = null;
+
+    let alerts = [
+        {msg:"Password will expire in 7 days", priority:"low", reason:"Account policy expiry detected"},
+        {msg:"System update available", priority:"low", reason:"Pending OS security update"},
+        {msg:"Bluetooth device connected", priority:"low", reason:"External device detected"},
+        {msg:"Antivirus outdated", priority:"medium", reason:"Signature database outdated"},
+        {msg:"Multiple login failures", priority:"medium", reason:"Repeated authentication failures"},
+        {msg:"Firewall rule modified", priority:"medium", reason:"Security rule configuration changed"},
+        {msg:"Malware detected", priority:"high", reason:"Abnormal file execution detected"},
+        {msg:"Unauthorized admin access", priority:"high", reason:"Privilege escalation attempt"},
+        {msg:"Brute-force attack detected", priority:"high", reason:"High-frequency login attempts"}
+    ];
+
+    let fatigueHistory = [];
+    let timeLabels = [];
+    let pointColors = [];
+
+    // --- CHARTS ---
+    const ctx = document.getElementById("fatigueChart").getContext("2d");
+    const fatigueChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: timeLabels,
+            datasets: [{
+                label: "Fatigue Score",
+                data: fatigueHistory,
+                borderWidth: 2,
+                tension: 0.3,
+                pointRadius: 5,
+                pointBackgroundColor: pointColors
+            }]
+        },
+        options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    const alertCtx = document.getElementById("alertChart").getContext("2d");
+    const alertChart = new Chart(alertCtx, {
+        type: "bar",
+        data: { labels: ["Low","Medium","High"], datasets:[{ label:"Alert Count", data:[0,0,0], 
+            backgroundColor: function(context){ const value = context.raw; const max = Math.max(...context.chart.data.datasets[0].data); if(value===max && value>=5) return "rgba(255,0,0,0.9)"; if(value>=3) return "rgba(255,165,0,0.7)"; return "rgba(0,200,0,0.7)"; },
+            borderColor: function(context){ const value = context.raw; const max = Math.max(...context.chart.data.datasets[0].data); return value===max ? "black":"transparent";},
+            borderWidth:2
+        }] },
+        options: { animation:{duration:800,easing:"easeOutQuart"}, plugins:{tooltip:{callbacks:{label:function(context){return `Alerts: ${context.raw}`;}}}}, scales:{y:{beginAtZero:true,ticks:{stepSize:1}}} }
+    });
+
+    // --- ALERT FUNCTIONS ---
+    function showAlert() {
+        if(criticalActive) return;
+        totalAlerts++;
+        document.getElementById("totalAlerts").innerText=totalAlerts;
+        currentAlert = snoozedAlert ?? alerts[index++ % alerts.length];
+        if(currentAlert.priority==="low") lowAlertCount++;
+        if(currentAlert.priority==="medium") mediumAlertCount++;
+        if(currentAlert.priority==="high") highAlertCount++;
+        alertChart.data.datasets[0].data = [lowAlertCount,mediumAlertCount,highAlertCount];
+        alertChart.update();
+        detectAlertBurst();
+        snoozedAlert=null;
+        let ignoreBtn=`<button onclick="ignoreAlert()">Ignore</button>`;
+        let snoozeBtn=`<button onclick="snoozeAlert()">Snooze 10 sec</button>`;
+        if(currentAlert.priority==="high"){ criticalActive=true; ignoreBtn=`<button disabled style="opacity:.4">Ignore</button>`; snoozeBtn=""; }
+        document.getElementById("alertBox").innerHTML = `<div class="popup ${currentAlert.priority}"><b>${currentAlert.msg}</b><br><br>Priority: ${currentAlert.priority.toUpperCase()}<br><br><small><i>ℹ️ ${currentAlert.reason}</i></small><br><br>${ignoreBtn}${snoozeBtn}<button onclick="takeAction()">Acknowledge</button></div>`;
+    }
+
+    function ignoreAlert() {
+        ignoredCount++;
+        document.getElementById("ignored").innerText=ignoredCount;
+        document.getElementById("ignoredPercent").innerText=Math.round((ignoredCount/totalAlerts)*100)+"%";
+        fatigueScore += currentAlert.priority==="low"?1:currentAlert.priority==="medium"?3:5;
+        pointColors.push("red");
+        behaviorData.push({action:"ignore",priority:currentAlert.priority});
+        updateFatigue(); logAction(currentAlert.msg,currentAlert.priority,"Ignored"); updateConfidence(currentAlert.priority,"Ignored");
+        closeAlert(); updateSummary(); updateAttentionScore();
+    }
+
+    function takeAction() {
+        actionCount++; document.getElementById("taken").innerText=actionCount; document.getElementById("actionCountCard").innerText=actionCount;
+        fatigueScore -= currentAlert.priority==="low"?1:currentAlert.priority==="medium"?2:4;
+        if(fatigueScore<0) fatigueScore=0;
+        pointColors.push("green"); behaviorData.push({action:"action",priority:currentAlert.priority});
+        updateFatigue(); logAction(currentAlert.msg,currentAlert.priority,"Action Taken"); updateConfidence(currentAlert.priority,"Action Taken");
+        criticalActive=false; closeAlert(); updateSummary(); updateAttentionScore();
+    }
+
+    function snoozeAlert(){ snoozedAlert=currentAlert; closeAlert(); setTimeout(showAlert,10000); }
+
+    function updateFatigue(){
+        document.getElementById("fatigue").innerText=fatigueScore;
+        let level=fatigueScore>=9?"HIGH":fatigueScore>=4?"MEDIUM":"LOW";
+        let warningBox=document.getElementById("fatigueWarning");
+        if(level==="MEDIUM"){warningBox.style.display="block"; warningBox.className="warning-medium"; warningBox.innerText="⚠️ Warning: You are experiencing alert fatigue. Consider prioritizing critical alerts.";}
+        else if(level==="HIGH"){warningBox.style.display="block"; warningBox.className="warning-high"; warningBox.innerText="🚨 CRITICAL: High alert fatigue detected! Low-priority alerts may be suppressed.";}
+        else{warningBox.style.display="none";}
+        document.getElementById("fatigueLevel").innerText=level;
+        let card=document.getElementById("fatigueCard"); card.innerText=level; card.className=level==="LOW"?"low-level":level==="MEDIUM"?"medium-level":"high-level";
+        fatigueHistory.push(fatigueScore); timeLabels.push(new Date().toLocaleTimeString());
+        if(fatigueHistory.length>20){ fatigueHistory.shift(); timeLabels.shift(); pointColors.shift(); }
+        fatigueChart.update(); detectAnomaly();
+    }
+
+    function detectAnomaly(){ if(behaviorData.length<8) return; let recent=behaviorData.slice(-8); let ignored=recent.filter(e=>e.action==="ignore").length; let highIgnored=recent.filter(e=>e.action==="ignore" && e.priority==="high").length; let anomaly=ignored>=6||highIgnored>=2||fatigueScore>15; let el=document.getElementById("anomalyStatus"); el.innerText=anomaly?"FATIGUE ANOMALY":"NORMAL"; el.style.color=anomaly?"red":"green"; updateSummary(); }
+
+    function detectAlertBurst(){ let currentTotal=lowAlertCount+mediumAlertCount+highAlertCount; let burstBox=document.getElementById("burstBox"); if(currentTotal-previousTotalAlerts>=3){ burstBox.innerHTML=`🚨 <b>Alert Burst Detected!</b><br>Sudden increase in alerts observed.<br>This may indicate suspicious activity or misconfigured systems.`; burstBox.style.borderColor="red";}else{ burstBox.innerHTML="No abnormal alert burst detected."; burstBox.style.borderColor="#999"; } previousTotalAlerts=currentTotal; }
+
+    function closeAlert(){ document.getElementById("alertBox").innerHTML=""; }
+
+    function exportCSV(){ if(alertLogs.length===0){alert("No logs to export!"); return;} let csv="Time,Message,Priority,Action\n"; alertLogs.forEach(log=>{ csv+=`"${log.time}","${log.msg}","${log.priority}","${log.action}"\n`; }); let blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}); let url=URL.createObjectURL(blob); let a=document.createElement("a"); a.href=url; a.download="alert_logs.csv"; a.click(); URL.revokeObjectURL(url); }
+
+    function logAction(message,priority,action){
+        alertLogs.push({msg:message,priority:priority,action:action,time:new Date().toLocaleTimeString()});
+        document.getElementById("alertLog").innerHTML=alertLogs.slice(-5).map(e=>{ let c=e.priority==="low"?"log-low":e.priority==="medium"?"log-medium":"log-high"; return `<div class="${c}">[${e.time}] ${e.msg} — <b>${e.action}</b></div>`;}).join("");
+    }
+
+    setInterval(()=>{if(fatigueScore>0){ fatigueScore--; updateFatigue(); }},10000);
+    setInterval(showAlert,4000); showAlert();
+
+    function updateSummary(){
+        let summaryText="";
+        summaryText+=`<b>Total Alerts:</b> ${totalAlerts}<br>`;
+        summaryText+=`<b>Ignored:</b> ${ignoredCount}<br>`;
+        summaryText+=`<b>Actions Taken:</b> ${actionCount}<br>`;
+        summaryText+=`<b>Fatigue Level:</b> ${document.getElementById("fatigueLevel").innerText}<br>`;
+        summaryText+=`<b>Anomaly Status:</b> ${document.getElementById("anomalyStatus").innerText}<br><br>`;
+        if(ignoredCount===0 && actionCount===0){ summaryText+="ℹ️ <b>No user interaction yet.</b>"; }
+        else if(ignoredCount>=actionCount && ignoredCount>=3){ summaryText+="⚠️ <b>Alert fatigue risk detected. User ignored multiple alerts.</b>"; }
+        else{ summaryText+="✅ <b>User handled alerts responsibly.</b>"; }
+        document.getElementById("summaryBox").innerHTML=summaryText;
+    }
+
+    function downloadSummary(){
+        let interpretation=(ignoredCount>=actionCount && ignoredCount>=3)?"⚠️ Alert fatigue risk detected. User ignored multiple alerts.":"✅ User handled alerts responsibly.";
+        let report=`SECURITY ALERT SYSTEM – SUMMARY REPORT
+------------------------------------
+Total Alerts: ${totalAlerts}
+Ignored Alerts: ${ignoredCount}
+Actions Taken: ${actionCount}
+Fatigue Level: ${document.getElementById("fatigueLevel").innerText}
+Anomaly Status: ${document.getElementById("anomalyStatus").innerText}
+
+Behavior Interpretation:
+${interpretation}
+
+Generated at: ${new Date().toLocaleString()}
+`;
+        let blob=new Blob([report],{type:"text/plain;charset=utf-8;"}); let url=URL.createObjectURL(blob); let a=document.createElement("a"); a.href=url; a.download="system_summary_report.txt"; a.click(); URL.revokeObjectURL(url); alert("✅ Summary report downloaded successfully!");
+    }
+
+    function updateConfidence(priority,action){
+        if(action==="Ignored"){ confidenceScore -= priority==="high"?8:priority==="medium"?4:2; } else { confidenceScore+=2; }
+        confidenceScore=Math.max(0,Math.min(100,confidenceScore));
+        let el=document.getElementById("confidenceScore"); el.innerText=confidenceScore+"%";
+        el.style.color=confidenceScore>70?"green":confidenceScore>40?"orange":"red";
+    }
+
+    function updateAttentionScore(){
+        if(behaviorData.length<5) return;
+        let recent=behaviorData.slice(-10); let ignored=recent.filter(e=>e.action==="ignore").length; let actions=recent.filter(e=>e.action==="action").length; let highIgnored=recent.filter(e=>e.action==="ignore" && e.priority==="high").length;
+        let attention="FAIR"; let color="orange";
+        if(highIgnored>=2){ attention="POOR"; color="red"; } else if(actions>ignored){ attention="GOOD"; color="green"; }
+        let el=document.getElementById("attentionCard"); el.innerText=attention; el.style.color=color;
+    }
+
+    // ON LOAD
+    window.onload=function(){
+        updateSummary();
+        const attentionEl=document.getElementById("attentionCard");
+        if(attentionEl){ attentionEl.innerText="GOOD"; attentionEl.style.color="green"; }
+    };
+    setInterval(() => {
+    fetch("/get-app-alert")
+        .then(res => res.json())
+        .then(data => {
+            if (data.app) {
+                triggerAppAlert(data.app);
+            }
+        });
+}, 2000);
+function triggerAppAlert(appName) {
+    let priority = "low";
+    let reason = "General application behavior monitoring";
+
+    if (appName.toLowerCase().includes("excel")) {
+        priority = "medium";
+        reason = "File plugin or integrity issue detected";
+    }
+    if (appName.toLowerCase().includes("chrome")) {
+        priority = "low";
+        reason = "Browser cache or extension risk detected";
+    }
+    if (appName.toLowerCase().includes("vlc")) {
+        priority = "high";
+        reason = "Unsupported codec or corrupted media file";
+    }
+
+    currentAlert = {
+        msg: `${appName} may not be working properly`,
+        priority: priority,
+        reason: reason
+    };
+
+    showAlert();
+}
+// listen for system alerts
+setInterval(() => {
+    fetch("/system_alert_check")
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.message) {
+                currentAlert = {
+                    msg: data.message,
+                    priority: data.priority,
+                    reason: data.reason
+                };
+                showAlert();
+            }
+        });
+}, 3000);
+
+</script>
+
+</body>
+</html>

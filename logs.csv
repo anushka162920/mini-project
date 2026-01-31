@@ -1,0 +1,366 @@
+
+14:11:49,System update available,low,Ignored
+14:11:54,Bluetooth device connected,low,Ignored
+14:13:39,Password will expire in 7 days,low,Ignored
+14:13:45,System update available,low,Action Taken
+14:13:50,Bluetooth device connected,low,Action Taken
+14:13:53,Multiple login failures,medium,Ignored
+14:16:08,Malware detected,high,Action Taken
+14:16:21,Unauthorized admin access,high,Action Taken
+14:42:22,Bluetooth device connected,low,Ignored
+14:42:28,Antivirus outdated,medium,Action Taken
+14:42:30,Multiple login failures,medium,Action Taken
+14:42:35,Firewall rule modified,medium,Ignored
+14:42:38,Malware detected,high,Action Taken
+14:43:02,Unauthorized admin access,high,Action Taken
+14:43:06,Brute-force attack detected,high,Action Taken
+14:43:10,Password will expire in 7 days,low,Ignored
+14:43:15,System update available,low,Ignored
+14:43:19,Bluetooth device connected,low,Ignored
+14:43:25,Multiple login failures,medium,Ignored
+14:43:29,Firewall rule modified,medium,Ignored
+14:43:47,Malware detected,high,Action Taken
+14:43:52,Unauthorized admin access,high,Action Taken
+14:43:53,Brute-force attack detected,high,Action Taken
+14:44:01,System update available,low,Ignored
+14:44:06,Bluetooth device connected,low,Ignored
+14:44:10,Antivirus outdated,medium,Ignored
+14:44:14,Multiple login failures,medium,Ignored
+14:44:20,Firewall rule modified,medium,Ignored
+14:54:43,Malware detected,high,Action Taken
+14:55:01,Unauthorized admin access,high,Action Taken
+14:55:07,Brute-force attack detected,high,Action Taken
+14:55:33,Firewall rule modified,medium,Ignored
+14:55:37,Malware detected,high,Action Taken
+14:55:46,Unauthorized admin access,high,Action Taken
+14:55:48,Brute-force attack detected,high,Action Taken
+14:55:54,Password will expire in 7 days,low,Ignored
+14:55:58,System update available,low,Ignored
+14:56:00,Bluetooth device connected,low,Ignored
+14:56:05,Antivirus outdated,medium,Ignored
+14:56:08,Multiple login failures,medium,Ignored
+14:56:13,Firewall rule modified,medium,Ignored
+14:56:57,Malware detected,high,Action Taken
+15:16:35,Multiple login failures,medium,Ignored
+15:16:38,Firewall rule modified,medium,Ignored
+19:51:43,Malware detected,high,Action Taken
+19:51:48,Unauthorized admin access,high,Action Taken
+19:52:00,Brute-force attack detected,high,Action Taken
+19:52:12,System update available,low,Ignored
+19:52:15,Bluetooth device connected,low,Ignored
+19:52:19,Multiple login failures,medium,Ignored
+19:52:24,Firewall rule modified,medium,Ignored
+19:52:32,Malware detected,high,Action Taken
+19:52:35,Unauthorized admin access,high,Action Taken
+19:52:38,Brute-force attack detected,high,Action Taken
+19:52:44,Password will expire in 7 days,low,Ignored
+19:52:46,System update available,low,Ignored
+19:52:51,Bluetooth device connected,low,Ignored
+19:52:55,Antivirus outdated,medium,Ignored
+19:52:58,Multiple login failures,medium,Ignored
+19:53:04,Firewall rule modified,medium,Ignored
+19:53:50,Malware detected,high,Action Taken
+19:53:55,Unauthorized admin access,high,Action Taken
+19:54:34,Brute-force attack detected,high,Action Taken
+20:04:42,Malware detected,high,Action Taken
+20:04:51,Unauthorized admin access,high,Action Taken
+20:04:58,Brute-force attack detected,high,Action Taken
+20:05:08,System update available,low,Ignored
+20:05:12,Bluetooth device connected,low,Ignored
+20:05:14,Antivirus outdated,medium,Ignored
+20:05:16,Multiple login failures,medium,Ignored
+20:05:21,Firewall rule modified,medium,Ignored
+20:05:29,Malware detected,high,Action Taken
+20:05:33,Unauthorized admin access,high,Action Taken
+20:05:36,Brute-force attack detected,high,Action Taken
+20:05:40,Password will expire in 7 days,low,Ignored
+20:05:44,System update available,low,Ignored
+20:05:47,Bluetooth device connected,low,Ignored
+20:05:51,Antivirus outdated,medium,Ignored
+20:05:56,Multiple login failures,medium,Ignored
+20:06:00,Firewall rule modified,medium,Ignored
+20:06:18,Malware detected,high,Action Taken
+20:06:58,Unauthorized admin access,high,Action Taken
+20:07:02,Brute-force attack detected,high,Action Taken
+00:29:56,System update available,low,Ignored
+00:30:00,Bluetooth device connected,low,Action Taken
+00:30:05,Antivirus outdated,medium,Ignored
+00:30:16,Malware detected,high,Action Taken
+00:34:23,Unauthorized admin access,high,Action Taken
+00:34:28,Brute-force attack detected,high,Action Taken
+00:50:56,Bluetooth device connected,low,Ignored
+01:10:37,Bluetooth device connected,low,Ignored
+01:10:45,Antivirus outdated,medium,Action Taken
+01:10:49,Multiple login failures,medium,Ignored
+01:10:53,Malware detected,high,Action Taken
+01:29:24,Malware detected,high,Action Taken
+01:30:50,Unauthorized admin access,high,Action Taken
+01:30:56,Unauthorized admin access,high,Action Taken
+01:37:48,Multiple login failures,medium,Ignored
+01:37:52,Firewall rule modified,medium,Ignored
+01:37:58,Malware detected,high,Action Taken
+01:38:06,Unauthorized admin access,high,Action Taken
+15:29:34,System update available,low,Ignored
+15:29:40,Bluetooth device connected,low,Ignored
+15:29:42,Antivirus outdated,medium,Ignored
+15:29:45,Multiple login failures,medium,Ignored
+15:29:51,Firewall rule modified,medium,Ignored
+15:29:54,Malware detected,high,Action Taken
+15:33:07,Unauthorized admin access,high,Action Taken
+15:33:09,Brute-force attack detected,high,Action Taken
+15:33:15,Password will expire in 7 days,low,Ignored
+15:33:22,Bluetooth device connected,low,Ignored
+15:33:25,Antivirus outdated,medium,Ignored
+15:33:29,Multiple login failures,medium,Ignored
+15:33:33,Firewall rule modified,medium,Ignored
+15:36:44,Password will expire in 7 days,low,Ignored
+15:36:47,System update available,low,Ignored
+15:36:51,Bluetooth device connected,low,Ignored
+15:36:56,Antivirus outdated,medium,Ignored
+15:36:59,Multiple login failures,medium,Ignored
+15:37:03,Firewall rule modified,medium,Ignored
+15:40:00,Malware detected,high,Action Taken
+15:49:14,Bluetooth device connected,low,Ignored
+15:49:17,Antivirus outdated,medium,Ignored
+15:49:21,Multiple login failures,medium,Ignored
+15:49:24,Firewall rule modified,medium,Ignored
+15:57:52,Antivirus outdated,medium,Ignored
+15:57:54,Multiple login failures,medium,Ignored
+15:57:58,Firewall rule modified,medium,Ignored
+15:58:02,Malware detected,high,Action Taken
+15:58:05,Unauthorized admin access,high,Action Taken
+15:58:10,Brute-force attack detected,high,Action Taken
+15:58:15,Password will expire in 7 days,low,Ignored
+16:04:51,System update available,low,Ignored
+16:04:57,Bluetooth device connected,low,Ignored
+16:05:02,Antivirus outdated,medium,Ignored
+12:39:08,System update available,low,Ignored
+12:39:13,Bluetooth device connected,low,Ignored
+12:39:15,Antivirus outdated,medium,Ignored
+12:39:18,Multiple login failures,medium,Ignored
+12:39:22,Firewall rule modified,medium,Ignored
+12:39:42,Malware detected,high,Action Taken
+12:39:47,Unauthorized admin access,high,Action Taken
+12:39:52,Brute-force attack detected,high,Action Taken
+12:39:59,Password will expire in 7 days,low,Ignored
+12:40:27,Malware detected,high,Action Taken
+12:40:32,Unauthorized admin access,high,Action Taken
+12:40:35,Brute-force attack detected,high,Action Taken
+12:40:39,Password will expire in 7 days,low,Ignored
+12:40:42,System update available,low,Ignored
+12:40:46,Bluetooth device connected,low,Ignored
+12:40:50,Antivirus outdated,medium,Ignored
+12:40:54,Multiple login failures,medium,Ignored
+12:40:58,Firewall rule modified,medium,Ignored
+12:46:19,Password will expire in 7 days,low,Ignored
+12:46:21,System update available,low,Ignored
+12:46:25,Bluetooth device connected,low,Ignored
+12:46:28,Antivirus outdated,medium,Ignored
+12:46:33,Multiple login failures,medium,Ignored
+12:46:37,Firewall rule modified,medium,Ignored
+12:46:41,Malware detected,high,Action Taken
+12:54:33,System update available,low,Ignored
+12:54:36,Bluetooth device connected,low,Ignored
+12:54:40,Antivirus outdated,medium,Ignored
+12:54:44,Multiple login failures,medium,Ignored
+12:54:48,Firewall rule modified,medium,Ignored
+12:54:54,Malware detected,high,Action Taken
+12:54:56,Unauthorized admin access,high,Action Taken
+12:55:02,Brute-force attack detected,high,Action Taken
+12:55:09,Password will expire in 7 days,low,Ignored
+12:55:12,System update available,low,Ignored
+12:55:15,Bluetooth device connected,low,Ignored
+12:56:19,Malware detected,high,Action Taken
+12:56:24,Unauthorized admin access,high,Action Taken
+13:00:08,Password will expire in 7 days,low,Ignored
+13:00:14,Bluetooth device connected,low,Ignored
+13:00:18,Antivirus outdated,medium,Ignored
+13:00:21,Multiple login failures,medium,Ignored
+13:00:25,Firewall rule modified,medium,Ignored
+13:00:30,Malware detected,high,Action Taken
+13:00:34,Unauthorized admin access,high,Action Taken
+13:00:38,Brute-force attack detected,high,Action Taken
+13:00:43,Password will expire in 7 days,low,Ignored
+13:00:51,Bluetooth device connected,low,Ignored
+13:00:55,Antivirus outdated,medium,Ignored
+13:05:34,System update available,low,Ignored
+13:05:39,Bluetooth device connected,low,Ignored
+13:05:42,Antivirus outdated,medium,Ignored
+13:05:47,Multiple login failures,medium,Ignored
+13:05:52,Firewall rule modified,medium,Ignored
+13:05:55,Malware detected,high,Action Taken
+13:05:58,Unauthorized admin access,high,Action Taken
+13:06:02,Brute-force attack detected,high,Action Taken
+13:06:08,Password will expire in 7 days,low,Ignored
+13:06:12,System update available,low,Ignored
+13:06:14,Bluetooth device connected,low,Ignored
+13:06:18,Antivirus outdated,medium,Ignored
+13:27:05,System update available,low,Ignored
+13:27:11,Bluetooth device connected,low,Ignored
+13:27:12,Antivirus outdated,medium,Ignored
+13:27:16,Multiple login failures,medium,Ignored
+13:27:21,Firewall rule modified,medium,Action Taken
+13:27:26,Malware detected,high,Action Taken
+13:27:28,Unauthorized admin access,high,Action Taken
+13:27:32,Brute-force attack detected,high,Action Taken
+13:27:37,Password will expire in 7 days,low,Ignored
+13:27:40,System update available,low,Ignored
+13:27:44,Bluetooth device connected,low,Ignored
+13:27:56,Firewall rule modified,medium,Ignored
+13:28:34,Malware detected,high,Action Taken
+13:28:37,Unauthorized admin access,high,Action Taken
+13:28:40,Brute-force attack detected,high,Action Taken
+13:28:45,Password will expire in 7 days,low,Ignored
+13:29:09,Malware detected,high,Action Taken
+13:29:17,Unauthorized admin access,high,Action Taken
+13:29:20,Brute-force attack detected,high,Action Taken
+13:34:40,Password will expire in 7 days,low,Ignored
+13:34:45,System update available,low,Ignored
+13:34:46,Bluetooth device connected,low,Ignored
+13:34:52,Antivirus outdated,medium,Ignored
+13:34:57,Firewall rule modified,medium,Ignored
+13:35:03,Malware detected,high,Action Taken
+13:35:16,Unauthorized admin access,high,Action Taken
+13:35:38,Brute-force attack detected,high,Action Taken
+13:44:19,Password will expire in 7 days,low,Ignored
+13:44:21,System update available,low,Ignored
+13:44:26,Bluetooth device connected,low,Ignored
+13:44:30,Antivirus outdated,medium,Ignored
+13:44:40,Firewall rule modified,medium,Ignored
+13:44:42,Malware detected,high,Action Taken
+13:44:47,Unauthorized admin access,high,Action Taken
+13:44:51,Brute-force attack detected,high,Action Taken
+13:46:46,Malware detected,high,Action Taken
+13:46:49,Unauthorized admin access,high,Action Taken
+13:46:54,Brute-force attack detected,high,Action Taken
+13:47:02,Password will expire in 7 days,low,Ignored
+13:47:05,System update available,low,Ignored
+13:47:10,Antivirus outdated,medium,Ignored
+13:47:14,Multiple login failures,medium,Ignored
+13:47:19,Firewall rule modified,medium,Ignored
+13:51:40,Password will expire in 7 days,low,Ignored
+13:51:45,System update available,low,Ignored
+13:51:47,Bluetooth device connected,low,Ignored
+13:51:50,Antivirus outdated,medium,Ignored
+13:51:54,Multiple login failures,medium,Ignored
+13:51:59,Firewall rule modified,medium,Ignored
+13:52:04,Malware detected,high,Action Taken
+13:52:07,Unauthorized admin access,high,Action Taken
+13:52:11,Brute-force attack detected,high,Action Taken
+13:52:19,System update available,low,Ignored
+13:52:23,Bluetooth device connected,low,Ignored
+13:52:27,Antivirus outdated,medium,Ignored
+14:01:54,Bluetooth device connected,low,Ignored
+14:01:59,Antivirus outdated,medium,Ignored
+14:02:01,Multiple login failures,medium,Ignored
+14:02:05,Firewall rule modified,medium,Ignored
+14:05:05,Password will expire in 7 days,low,Ignored
+14:05:08,System update available,low,Ignored
+14:05:14,Bluetooth device connected,low,Ignored
+14:05:16,Antivirus outdated,medium,Ignored
+14:10:20,System update available,low,Ignored
+14:10:22,Bluetooth device connected,low,Ignored
+14:10:26,Antivirus outdated,medium,Ignored
+14:10:30,Multiple login failures,medium,Ignored
+14:10:36,Firewall rule modified,medium,Ignored
+14:28:11,System update available,low,Ignored
+14:28:14,Bluetooth device connected,low,Ignored
+14:28:18,Antivirus outdated,medium,Ignored
+14:37:12,Password will expire in 7 days,low,Ignored
+14:37:17,Bluetooth device connected,low,Ignored
+14:37:22,Antivirus outdated,medium,Ignored
+14:40:44,System update available,low,Ignored
+14:40:46,Bluetooth device connected,low,Ignored
+14:40:50,Antivirus outdated,medium,Ignored
+14:45:52,System update available,low,Ignored
+14:49:33,System update available,low,Ignored
+14:51:40,System update available,low,Ignored
+14:54:25,Password will expire in 7 days,low,Ignored
+14:54:27,System update available,low,Ignored
+15:02:39,elevation_service.exe,MEDIUM,Detected
+15:04:14,CalculatorApp.exe,MEDIUM,Detected
+15:15:35,TrustedInstaller.exe,MEDIUM,Detected
+15:15:35,TiWorker.exe,MEDIUM,Detected
+15:15:35,OfficeC2RClient.exe,MEDIUM,Detected
+15:42:01,LogonUI.exe,MEDIUM,Detected
+16:06:43,MicrosoftEdgeUpdate.exe,MEDIUM,Detected
+16:06:45,StoreDesktopExtension.exe,MEDIUM,Detected
+16:06:46,wermgr.exe,MEDIUM,Detected
+16:09:46,sppsvc.exe,MEDIUM,Detected
+16:22:36,cmd.exe opened,medium,System Alert
+16:22:36,wsl.exe opened,medium,System Alert
+16:22:36,wsl.exe,MEDIUM,Detected
+16:22:36,cmd.exe opened,medium,System Alert
+16:23:15,identity_helper.exe opened,medium,System Alert
+16:23:46,System Idle Process opened,medium,System Alert
+16:23:46,System opened,medium,System Alert
+16:23:46,Registry opened,medium,System Alert
+16:23:46,smss.exe opened,medium,System Alert
+16:23:46,svchost.exe opened,medium,System Alert
+16:23:46,fontdrvhost.exe opened,medium,System Alert
+16:23:46,dllhost.exe opened,medium,System Alert
+16:23:46,csrss.exe opened,medium,System Alert
+16:23:46,wininit.exe opened,medium,System Alert
+16:23:46,SearchProtocolHost.exe opened,medium,System Alert
+16:23:46,services.exe opened,medium,System Alert
+16:23:46,lsass.exe opened,medium,System Alert
+16:23:46,chrome.exe opened,medium,System Alert
+16:23:46,SecurityHealthService.exe opened,medium,System Alert
+16:23:46,StartMenuExperienceHost.exe opened,medium,System Alert
+16:23:46,powershell.exe opened,medium,System Alert
+16:23:46,Code.exe opened,medium,System Alert
+16:23:46,MemCompression opened,medium,System Alert
+16:23:46,igfxCUIService.exe opened,medium,System Alert
+16:23:46,python.exe opened,medium,System Alert
+16:23:46,WhatsApp.Root.exe opened,medium,System Alert
+16:23:46,RuntimeBroker.exe opened,medium,System Alert
+16:23:46,conhost.exe opened,medium,System Alert
+16:23:46,RtkAudioService64.exe opened,medium,System Alert
+16:23:46,avpui.exe opened,medium,System Alert
+16:23:46,TabTip.exe opened,medium,System Alert
+16:23:46,msedge.exe opened,medium,System Alert
+16:23:46,spoolsv.exe opened,medium,System Alert
+16:23:46,msedgewebview2.exe opened,medium,System Alert
+16:23:46,CompPkgSrv.exe opened,medium,System Alert
+16:23:47,avp.exe opened,medium,System Alert
+16:23:47,RAVBg64.exe opened,medium,System Alert
+16:23:47,pg_ctl.exe opened,medium,System Alert
+16:23:47,AggregatorHost.exe opened,medium,System Alert
+16:23:47,RazerCentralService.exe opened,medium,System Alert
+16:23:47,OfficeClickToRun.exe opened,medium,System Alert
+16:23:47,postgres.exe opened,medium,System Alert
+16:23:47,mongod.exe opened,medium,System Alert
+16:23:47,LockApp.exe opened,medium,System Alert
+16:23:47,ksde.exe opened,medium,System Alert
+16:23:47,dwm.exe opened,medium,System Alert
+16:23:47,PresentationFontCache.exe opened,medium,System Alert
+16:23:47,dasHost.exe opened,medium,System Alert
+16:23:47,MoUsoCoreWorker.exe opened,medium,System Alert
+16:23:47,WmiPrvSE.exe opened,medium,System Alert
+16:23:47,SearchIndexer.exe opened,medium,System Alert
+16:23:47,SearchApp.exe opened,medium,System Alert
+16:23:47,ctfmon.exe opened,medium,System Alert
+16:23:47,igfxEM.exe opened,medium,System Alert
+16:23:47,OneDrive.Sync.Service.exe opened,medium,System Alert
+16:23:47,kpm_service.exe opened,medium,System Alert
+16:23:47,FileCoAuth.exe opened,medium,System Alert
+16:23:47,UserOOBEBroker.exe opened,medium,System Alert
+16:23:47,ShellExperienceHost.exe opened,medium,System Alert
+16:23:47,pet.exe opened,medium,System Alert
+16:23:47,Microsoft.Media.Player.exe opened,medium,System Alert
+16:23:47,taskhostw.exe opened,medium,System Alert
+16:23:47,ApplicationFrameHost.exe opened,medium,System Alert
+16:23:47,SDXHelper.exe opened,medium,System Alert
+16:23:47,sihost.exe opened,medium,System Alert
+16:23:47,winlogon.exe opened,medium,System Alert
+16:23:47,TextInputHost.exe opened,medium,System Alert
+16:23:48,SystemSettings.exe opened,medium,System Alert
+16:23:48,ksdeui.exe opened,medium,System Alert
+16:23:48,unsecapp.exe opened,medium,System Alert
+16:23:48,igfxHK.exe opened,medium,System Alert
+16:23:48,explorer.exe opened,medium,System Alert
+16:23:51,SearchFilterHost.exe opened,medium,System Alert
+16:24:30,CalculatorApp.exe opened,medium,System Alert
+16:24:51,backgroundTaskHost.exe opened,medium,System Alert
+16:24:51,MicrosoftEdgeUpdate.exe opened,medium,System Alert
+16:24:51,updater.exe opened,medium,System Alert
